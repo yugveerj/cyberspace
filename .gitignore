@@ -1,0 +1,37 @@
+# Local environment files; retain safe example templates
+.env
+.env.*
+!.env.example
+
+# Common secret and credential files
+secrets/
+.secrets/
+credentials/
+credentials*.json
+service-account*.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+
+# Dependencies, generated files, and test output
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+dist/
+build/
+coverage/
+*.log
+
+# Local operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
