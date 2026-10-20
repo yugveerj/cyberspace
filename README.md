@@ -1,6 +1,6 @@
-# Cybersecurity Career Hub — starter database
+# Cybersecurity Career 
 
-This is a **starter dataset** for your team's GitHub repository, created from three example documents:
+
 
 1. `Cybersecurity_Career_Roadmap_Example.docx`
 2. `Arizona_Cyber_Workforce_Study_Role_Alignment_Student_Example.pptx`
@@ -74,4 +74,4 @@ cybersecurity-hub-starter/
     csv/                       # one easy-to-preview CSV per table
 ```
 
-Use the CSVs for reviewing and editing seed data; use SQLite when you want to query relationships between the tables. This is a **starting point**, not a finished backend or registration system.
+Use the CSVs for reviewing and editing seed data; use SQLite when you want to query relationships between the tables. 
