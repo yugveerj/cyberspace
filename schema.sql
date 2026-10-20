@@ -1,4 +1,4 @@
--- Cybersecurity Hub starter schema (SQLite). No accounts or passwords are preloaded.
+-- Cybersecurity Hub. No accounts or passwords are preloaded.
 CREATE TABLE career_tracks(id INTEGER PRIMARY KEY,name TEXT UNIQUE,description TEXT);
 
 CREATE TABLE certifications(id INTEGER PRIMARY KEY,name TEXT UNIQUE,provider TEXT,target_date TEXT,notes TEXT,source_id INTEGER REFERENCES sources(id));
