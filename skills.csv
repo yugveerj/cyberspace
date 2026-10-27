@@ -1,0 +1,38 @@
+id,name,category
+1,SIEM (Splunk or Elastic),tool_or_framework
+2,EDR/XDR,tool_or_framework
+3,MITRE ATT&CK,tool_or_framework
+4,Windows log analysis,competency
+5,Linux log analysis,competency
+6,Network log analysis,competency
+7,Identity log analysis,competency
+8,Alert triage,competency
+9,Incident escalation,competency
+10,Incident documentation,competency
+11,Risk communication,competency
+12,Phishing investigation,competency
+13,Suspicious login investigation,competency
+14,Scripting and querying,competency
+15,Cloud IAM,tool_or_framework
+16,Least privilege,competency
+17,Multi-factor authentication (MFA),competency
+18,Cloud logging and audit trails,competency
+19,Secure configuration baselines,competency
+20,Infrastructure as Code,tool_or_framework
+21,Cloud misconfiguration analysis,competency
+22,Cloud security architecture,competency
+23,Cloud risk remediation,competency
+24,Compliance checks,competency
+25,Cloud threat modeling,competency
+26,NIST CSF,tool_or_framework
+27,NIST 800-series,tool_or_framework
+28,Risk registers,competency
+29,Control matrices,competency
+30,Vendor risk questionnaires,competency
+31,Professional writing,competency
+32,Risk assessments,competency
+33,Evidence collection,competency
+34,Policy and procedure writing,competency
+35,Audit documentation,competency
+36,Control mapping,competency
+37,Stakeholder communication,competency

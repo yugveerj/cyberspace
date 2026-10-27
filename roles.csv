@@ -1,0 +1,7 @@
+id,track_id,name,description,source_id,source_location,is_example
+1,1,SOC Analyst / Incident Response,"Triage alerts and determine severity; Escalate confirmed incidents; Document timelines, evidence, and response actions; Communicate risk clearly to technical and non-technical teams",2,slide 3,1
+2,2,Cloud Security Analyst,Review cloud identity and access permissions; Analyze misconfigurations and risky services; Support secure architecture patterns; Document risk and remediation recommendations,2,slide 5,1
+3,3,GRC / Risk Analyst,Map controls to frameworks; Support risk assessments and evidence collection; Write policy or procedure updates; Prepare audit-ready documentation,2,slide 7,1
+4,1,SOC Analyst I,Example target role mentioned without a full job description.,1,roadmap master timeline August 2027,1
+5,3,GRC Analyst,Example target role mentioned without a full job description.,1,roadmap master timeline August 2027,1
+6,,IT Security Support,Example target role mentioned without a full job description.,1,roadmap master timeline August 2027,1
