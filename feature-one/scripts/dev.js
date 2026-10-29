@@ -5,6 +5,7 @@ import { PROJECT_ROOT, getConfig } from '../src/config.js';
 import { startDevelopmentDatabase } from './development-database.js';
 import { createPool, migrate } from '../src/db.js';
 import { seedDemo } from '../src/seed.js';
+import { seedDemoOpportunities } from '../src/opportunities.js';
 
 if (process.env.NODE_ENV === 'production') throw new Error('Use npm start with a department database in production.');
 const dataDir = path.resolve(process.env.DATA_DIR || path.join(PROJECT_ROOT,'.local'));
@@ -29,7 +30,10 @@ try {
   const env = { ...process.env, DATA_DIR:dataDir,DATABASE_URL:process.env.DATABASE_URL || local.databaseUrl,
     DEMO_MODE:local ? 'true' : (process.env.DEMO_MODE || 'false'),LOCAL_DB_ENGINE:local?.engine || '' };
   const pool = await createPool(getConfig(env));
-  try { await migrate(pool); if (env.DEMO_MODE === 'true') await seedDemo(pool,dataDir); } finally { await pool.end(); }
+  try {
+    await migrate(pool);
+    if (env.DEMO_MODE === 'true') { await seedDemo(pool,dataDir); await seedDemoOpportunities(pool); }
+  } finally { await pool.end(); }
   server = fork(path.join(PROJECT_ROOT,'src/server.js'),[],{ env,stdio:'inherit' });
   server.once('exit',code => { if (!stopping) stop(code || 0); });
 } catch (error) { console.error(error.message); await stop(1); }

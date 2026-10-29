@@ -1,46 +1,35 @@
 # CyberSpace
 
-CyberSpace is a career-readiness web application for University of Arizona cybersecurity students. It will help students track their progress, identify skills to develop, showcase their work, and discover career opportunities.
+CyberSpace is a career-readiness application for University of Arizona cybersecurity
+students. The working local application is in **[feature-one/](feature-one/)**.
 
-This repository currently contains only the basic project structure. No application features are implemented, and no technology stack has been selected.
+Start with the **[teammate handoff README](feature-one/README.md)** for setup,
+current behavior, and the proposed Portfolio Builder and Skills Gap Tracker work.
 
-## Planned features
+Current local code includes activities/evidence/review/points, the cohort leaderboard,
+instructor reporting, and an Opportunities CSV-import draft. Portfolio Builder and
+Skills Gap Tracker are not implemented in this local copy yet.
 
-- **Point system:** Recognize career-readiness activities and achievements.
-- **Leaderboard:** Display student progress and participation.
-- **Skills gap tracker:** Identify skills to develop for career goals.
-- **Portfolio builder:** Organize projects and accomplishments.
-- **Opportunity hub:** Discover internships, jobs, and other opportunities.
+The application uses Node.js 24+, plain JavaScript, Express, and PostgreSQL SQL,
+with a local development database launcher and PGlite fallback.
 
-## Project structure
+From this repository root:
 
-```text
-cyberspace/
-├── frontend/      # Future web interface
-├── backend/       # Future application services
-├── database/      # Future schema and migrations
-├── docs/          # Project documentation
-├── tests/         # Future automated tests
-├── .env.example   # Environment configuration template
-├── .gitignore
-└── README.md
+```sh
+cd feature-one
+npm ci
+npm run dev
 ```
 
-Each project folder contains a `.gitkeep` placeholder so Git tracks it.
+Open http://127.0.0.1:3000 and use the fictional student/instructor demo buttons.
+Each computer has its own local database; GitHub shares the application source.
 
-## Getting started
+The top-level backend, frontend, database, docs, and tests folders are initial
+placeholders. The current application's source, migrations, tests, and docs are
+inside feature-one. Coordinate with the team before moving or merging source.
 
-```bash
-git clone https://github.com/yugveerj/cyberspace.git
-cd cyberspace
-```
+**Handoff snapshot, October 29, 2026:** this branch includes the Opportunities draft
+and teammate guide. Other teammates may have work on separate branches that still
+needs integration. Confirm the team's starting branch before adding Features 3 and 4.
 
-There are no dependencies to install or application commands to run yet. When local configuration is needed, copy `.env.example` to `.env` and add the required values locally. `.env.example` currently contains guidance only.
-
-## Data and secrets
-
-Do not commit real student data, passwords, API keys, or other secrets. Use synthetic data for future examples and tests. Local `.env` files and common secret files are ignored by Git; keep `.env.example` free of real credentials.
-
-## Next step
-
-Agree on the initial MVP scope and select the frontend, backend, and database technologies before implementing features.
+Never commit real student data, passwords, local database files, or private .env settings.

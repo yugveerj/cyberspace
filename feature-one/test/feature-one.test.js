@@ -33,7 +33,7 @@ after(async () => {if(pool) await pool.end(); if(database) await database.databa
 test('schema migration and demo seed are idempotent',async () => {
   await migrate(pool); await seedDemo(pool,dir);
   assert.equal((await pool.query('SELECT COUNT(*)::int AS count FROM activities')).rows[0].count,5);
-  assert.equal((await pool.query('SELECT COUNT(*)::int AS count FROM schema_migrations')).rows[0].count,1);
+  assert.equal((await pool.query('SELECT COUNT(*)::int AS count FROM schema_migrations')).rows[0].count,2);
 });
 test('authentication, role, CSRF, and origin checks reject unauthorized changes',async () => {
   await request(app).get('/api/activities').expect(401);

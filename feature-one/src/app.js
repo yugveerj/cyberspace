@@ -7,6 +7,8 @@ import { readFile } from 'node:fs/promises';
 import { PROJECT_ROOT } from './config.js';
 import { hashToken, newToken, verifyPassword, sessionCookie, readSessionCookie, HttpError, requireRole, text } from './security.js';
 import { listActivities, saveActivity, submitEvidence, listSubmissions, serializeSubmission, reviewSubmission, progress, leaderboard, cohortReport } from './service.js';
+import { MAX_EVENT_FILE_BYTES,sampleEventCsv } from './event-import.js';
+import { listOpportunities,createOpportunityImport,getOpportunityImport,listOpportunityImports,publishOpportunityImport } from './opportunities.js';
 
 const publicUser = u => ({ id:u.id, name:u.name, email:u.email, role:u.role, alias:u.leaderboard_alias, cohort:u.cohort_name });
 const csvCell = value => '"' + String(value).replace(/^[=+@\-\t\r]/, "'$&").replaceAll('"', '""') + '"';
@@ -83,6 +85,21 @@ export function createApp(pool, config) {
   app.post('/api/submissions/:id/review', async (req,res) => res.json(await reviewSubmission(pool,req.user,req.params.id,req.body)));
   app.get('/api/progress', async (req,res) => { requireRole(req.user,'student'); res.json(await progress(pool,req.user)); });
   app.get('/api/leaderboard', async (req,res) => res.json(await leaderboard(pool,req.user)));
+  app.get('/api/events', async (req,res) => res.json(await listOpportunities(pool,req.user)));
+  app.get('/api/events/sample.csv', (req,res) => {
+    requireRole(req.user,'instructor');
+    // Practice-file records differ from the preloaded cards, so the first upload
+    // demonstrates publication. Uploading this file again demonstrates duplicates.
+    const sample=sampleEventCsv().replaceAll('Demo: ','Demo: CSV practice - ').replaceAll('https://example.org/demo-','https://example.org/csv-practice-');
+    res.attachment('cyberspace-opportunities-sample.csv').type('text/csv').send(sample);
+  });
+  app.get('/api/events/imports', async (req,res) => res.json(await listOpportunityImports(pool,req.user)));
+  app.get('/api/events/imports/:id', async (req,res) => res.json(await getOpportunityImport(pool,req.user,req.params.id)));
+  const eventUpload=multer({storage:multer.memoryStorage(),limits:{fileSize:MAX_EVENT_FILE_BYTES,files:1,fields:0,parts:2}});
+  app.post('/api/events/import/preview', (req,_res,next) => {requireRole(req.user,'instructor');next();},eventUpload.single('file'),async (req,res) => {
+    res.status(201).json(await createOpportunityImport(pool,req.user,req.file));
+  });
+  app.post('/api/events/import/confirm',async (req,res) => res.json(await publishOpportunityImport(pool,req.user,req.body)));
   app.get('/api/cohort/report', async (req,res) => res.json(await cohortReport(pool,req.user)));
   app.get('/api/cohort/report.csv', async (req,res) => {
     const report = await cohortReport(pool,req.user);
@@ -93,10 +110,14 @@ export function createApp(pool, config) {
   app.use('/api', (_req,_res,next) => next(new HttpError(404,'Endpoint not found.')));
   app.use(express.static(path.join(PROJECT_ROOT,'public'),{ etag:true, maxAge:0 }));
   app.use((_req,_res,next) => next(new HttpError(404,'Page not found.')));
-  app.use((error,_req,res,_next) => {
+  app.use((error,req,res,_next) => {
     let status = error.status || 500;
     let message = error.message;
-    if (error instanceof multer.MulterError) { status = error.code === 'LIMIT_FILE_SIZE' ? 413 : 400; message = error.code === 'LIMIT_FILE_SIZE' ? 'Files must be 5 MB or smaller.' : 'Upload one evidence file and the supported fields.'; }
+    if (error instanceof multer.MulterError) {
+      status = error.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
+      const eventImport=req.path.startsWith('/api/events/import');
+      message = error.code === 'LIMIT_FILE_SIZE' ? (eventImport?'Event CSV files must be 1 MB or smaller.':'Files must be 5 MB or smaller.') : (eventImport?'Upload one CSV file in the file field.':'Upload one evidence file and the supported fields.');
+    }
     if (status >= 500) { console.error('Request failed:',error.code || error.name); message = 'Something went wrong. Please try again.'; }
     res.status(status).json({ error:message });
   });
