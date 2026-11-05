@@ -122,7 +122,7 @@ test('leaderboard reveals aliases only and identified report is cohort scoped',a
 test('session logout invalidates access and production rejects demo accounts',async () => {
   const fresh=await signIn('maya@example.test');
   await post(fresh,'/auth/logout').expect(200); await fresh.agent.get('/api/auth/me').expect(401);
-  assert.throws(() => getConfig({NODE_ENV:'production',DEMO_MODE:'true',DATABASE_URL:'postgresql://test'}),/disabled/);
+  assert.throws(() => getConfig({NODE_ENV:'production',DEMO_MODE:'true'}),/disabled/);
   const config=getConfig({DATA_DIR:dir,NODE_ENV:'production'});
   await request(createApp(db,config)).get('/api/demo/accounts').expect(404);
 });
