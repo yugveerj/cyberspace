@@ -126,12 +126,37 @@ function activityRow(a) {
     </li>`;
 }
 
+// One short sentence about the most important thing for the student right now.
+function homeStatus() {
+  const sent = state.activities.filter(a => a.latestSubmission);
+  const fixes = state.activities.filter(a => a.active && a.latestSubmission?.status === 'needs_revision');
+  const waiting = sent.filter(a => a.latestSubmission.status === 'submitted');
+  const open = state.activities.filter(a => a.active && a.latestSubmission?.status !== 'approved');
+  const soon = new Date(`${state.eventsToday}T12:00:00Z`);
+  soon.setUTCDate(soon.getUTCDate() + 14);
+  const next = state.events.find(e => e.endDate >= state.eventsToday && e.startDate <= soon.toISOString().slice(0, 10));
+  if (fixes.length === 1) {
+    const reviewer = state.submissions.find(s => s.id === fixes[0].latestSubmission.id)?.review?.reviewerName ?? 'Your instructor';
+    return `${escape(reviewer)} asked for changes on ${escape(fixes[0].title)}.`;
+  }
+  if (fixes.length > 1) return `Your instructor asked for changes on ${fixes.length} activities.`;
+  if (waiting.length === 1) return `${escape(waiting[0].title)} is waiting for review.`;
+  if (waiting.length > 1) return `${waiting.length} activities are waiting for review.`;
+  if (next) {
+    const [, month, day] = next.startDate.split('-');
+    return `Next event: ${escape(cleanTitle(next))} on ${MONTHS[Number(month) - 1]} ${Number(day)}.`;
+  }
+  if (!sent.length) return 'Pick an activity below and send your evidence.';
+  if (open.length) return `${open.length} ${open.length === 1 ? 'activity' : 'activities'} left to do.`;
+  return 'All your activities are approved.';
+}
+
 function renderStudent() {
   const p = state.progress;
   const first = escape(state.user.name.split(' ')[0]);
   const open = state.activities.filter(a => a.active && a.latestSubmission?.status !== 'approved');
   const done = state.activities.filter(a => a.latestSubmission?.status === 'approved' || (!a.active && a.latestSubmission));
-  return `${pageHead(`Hi, ${first}`, 'Submit evidence for an activity. Your instructor reviews it and adds the points.')}
+  return `${pageHead(`Hi, ${first}`, homeStatus())}
     ${career.readinessBand(p.totalPoints)}
     <div class="split">
       <section>
