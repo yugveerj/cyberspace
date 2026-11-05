@@ -1,62 +1,82 @@
-# Feature 1 API
+# API
 
-All endpoints are under `/api`. JSON errors use `{ "error": "Human-readable explanation" }`. Successful JSON uses the objects described below. No third-party API keys are needed.
+Every route starts with `/api`. Send the session cookie on every request and the
+`X-CSRF-Token` header (from sign-in) on every POST, PUT, PATCH, and DELETE.
+Errors come back as `{ "error": "message" }`.
 
-## Sign-in and request rules
+Common error codes: 400 bad input, 401 not signed in, 403 wrong role, 404 not found or not
+yours, 409 conflict (for example, already submitted), 413 file too big, 415 file type not allowed.
 
-`POST /auth/login` takes `{ "email": "...", "password": "..." }`. It returns `{ "user": { id, name, email, role, alias, cohort }, "csrfToken": "..." }` and sets an HttpOnly, SameSite=Strict session cookie. Sessions expire after eight hours. Production cookies require HTTPS.
+## Sign-in
 
-`GET /auth/me` returns the same user/CSRF shape for a valid session. Include cookies with requests and send the returned token as **`X-CSRF-Token`** on every authenticated POST/PATCH. `POST /auth/logout` removes the session. There is no public account registration or role selector: role and cohort come from the database.
+| Method | Path | Who | Notes |
+|---|---|---|---|
+| POST | `/auth/login` | Anyone | `{email, password}` → `{user, csrfToken}`. Session lasts 8 hours. |
+| GET | `/auth/me` | Signed in | Same shape as login |
+| POST | `/auth/logout` | Signed in | |
+| GET | `/demo/accounts` | Demo mode only | Demo sign-in buttons |
+| GET | `/health` | Anyone | `{status: "ok"}` |
 
-## Endpoints
+## Feature 1 and 2: activities, points, leaderboard
 
-| Method and path | Who | Request/result |
-| --- | --- | --- |
-| GET `/health` | Public | Database connectivity, `{status:"ok"}` |
-| GET `/demo/accounts` | Local demo only | Fictional account shortcuts; absent in normal/production installations |
-| GET `/activities` | Signed in | Own cohort's activities, default points, active flag, latest own submission and award |
-| POST `/activities` | Instructor | `{title, instructions, defaultPoints}` → `{id}`; creates an active activity |
-| PATCH `/activities/:id` | Instructor | Full `{title, instructions, defaultPoints, active}` → `{id}`; own cohort only |
-| POST `/submissions` | Student | Multipart form, described below → submission, HTTP 201 |
-| GET `/submissions` | Signed in | All own versions for students; own cohort's versions for instructors |
-| GET `/submissions/:id` | Authorized owner/instructor | One submission with its review |
-| GET `/submissions/:id/file` | Authorized owner/instructor | Private evidence file as an attachment |
-| POST `/submissions/:id/review` | Instructor | Review decision below; own cohort only |
-| GET `/progress` | Student | `{totalPoints, approved, activeActivities, pending, needsRevision, completionRate, activities}` |
-| GET `/leaderboard` | Signed in | Own cohort `{rank, alias, points, completed, isYou}` entries; no names, email, or IDs |
-| GET `/cohort/report` | Instructor | Identified students with the progress fields; own cohort only |
-| GET `/cohort/report.csv` | Instructor | Downloadable CSV of the report's summary fields |
+| Method | Path | Who | Notes |
+|---|---|---|---|
+| GET | `/activities` | Signed in | Cohort's activities with the student's latest submission |
+| POST | `/activities` | Instructor | `{title, instructions, defaultPoints}`. Points 2–10. |
+| PATCH | `/activities/:id` | Instructor | `{title, instructions, defaultPoints, active}` |
+| POST | `/submissions` | Student | Form data: `activityId` plus a link (`evidenceUrl`), a file, or `notes` of 20+ characters. Files: PDF, PNG, JPEG, or .txt, up to 5 MB. |
+| GET | `/submissions` | Signed in | Students get their own. Instructors get their cohort's. |
+| GET | `/submissions/:id/file` | Owner or instructor | Download the evidence file |
+| POST | `/submissions/:id/review` | Instructor | `{decision: "approved", feedback, awardedPoints}` or `{decision: "needs_revision", feedback}` |
+| GET | `/progress` | Student | Points, approved count, pending, completion % |
+| GET | `/leaderboard` | Signed in | `{rank, alias, points, completed, isYou}`. No names or emails. |
+| GET | `/cohort/report` | Instructor | Each student's progress |
+| GET | `/cohort/report.csv` | Instructor | Same, as a CSV download |
 
-## Submit evidence
+A student gets points for an activity once. Points are stored with the award, so changing an
+activity's default points later does not change past awards.
 
-Multipart fields: required `activityId`; optional `notes`, `evidenceUrl`, and one `file`. Provide a valid link, supported file, or at least 20 characters of written evidence. Notes have a 5,000-character maximum. HTTP/HTTPS links cannot contain embedded credentials. The server records links but does not fetch them.
+## Feature 3: Portfolio Builder
 
-Files: PDF, PNG, JPEG, or UTF-8 `.txt`; at most 5 MB. Signatures are checked for supported formats rather than trusting the browser's MIME label. This is format screening, not malware scanning. Private randomized storage names prevent public URL guessing. Downloads recheck session and ownership/cohort.
+| Method | Path | Who | Notes |
+|---|---|---|---|
+| GET | `/me/portfolio` | Student | `{profile, entries, roadmap, certifications}` |
+| POST | `/me/portfolio/entries` | Student | `{title, category, date, description, skills, link}` → `{id}` |
+| PUT | `/me/portfolio/entries/:id` | Student (owner) | Same body as POST |
+| DELETE | `/me/portfolio/entries/:id` | Student (owner) | |
+| PUT | `/me/portfolio/profile` | Student | `{headline, bio}` |
+| PUT | `/me/roadmap/:id` | Student | `{done: true or false}` |
+| PUT | `/me/certifications/:id` | Student | `{status: "planned", "completed", or null}` |
+| GET | `/cohort/portfolios` | Instructor | Read-only portfolios for the cohort |
 
-Submission JSON includes `id`, `activityId`, `studentId`, `activityTitle`, `studentName`, `defaultPoints`, `version`, `status`, `notes`, `evidenceUrl`, `createdAt`, `isLatest`, optional `file: {name,type,size,url}`, and optional `review: {id,decision,feedback,awardedPoints,reviewerName,createdAt}`.
+Entry limits (proposal, Table 4): category is `project`, `certification`, `internship`,
+`hackathon`, or `other`. Description up to 500 characters. 1 to 10 skills, each up to 40
+characters. Link is optional and must be `http://` or `https://`.
 
-Only active activities accept new attempts. A pending or approved activity rejects another attempt (409). A revision request allows the next version.
+## Feature 4: Skills Gap Tracker
 
-## Review evidence
+| Method | Path | Who | Notes |
+|---|---|---|---|
+| GET | `/careers` | Signed in | Careers with their skills and suggested projects |
+| GET | `/resources` | Signed in | General links like campus clubs |
+| GET | `/me/skills-gap` | Student | `{selected, checked, evidence, notes, progress}` |
+| PUT | `/me/careers` | Student | `{roleIds: [1, 4]}`. Up to 3. |
+| PUT | `/me/skills/:id` | Student | `{has: true or false}` |
+| PUT | `/me/gap-notes` | Student | `{strengths, gaps, evidence, priorities}`, each up to 1000 characters |
+| GET | `/cohort/skills-gap` | Instructor | Each student's careers and readiness % |
 
-Approval:
+`evidence` lists skill ids that the student also named in a portfolio entry.
 
-```json
-{"decision":"approved","feedback":"Evidence meets the requirements.","awardedPoints":65}
-```
+## Feature 5: Opportunity Hub
 
-Revision request:
+See [OPPORTUNITIES.md](OPPORTUNITIES.md) for the CSV format.
 
-```json
-{"decision":"needs_revision","feedback":"Add a specific reporting step."}
-```
-
-Feedback is required (1–5,000 characters). Awarded points must be an integer from 0 to 10,000 for approval. Each version has one immutable review; changed decisions require a new submitted revision rather than overwriting history. Repeating the exact review by the same reviewer returns `{id,decision,awardedPoints,replayed:true}` without another award. A conflicting second review returns 409.
-
-Approval, status change, and credit creation share a transaction. A database unique key allows one credit per student/activity. Transaction locks serialize submissions and reviews for that pair on native PostgreSQL.
-
-## Progress interpretation
-
-**Points** sum stored awards, including archived activities. **Approved** counts credited activities. **Active completion** is approved active activities divided by all active activities, rounded to a whole percent; no active activities returns 0. **Pending** and **needsRevision** count latest versions. Equal point totals share a competition rank (1, 1, 3).
-
-Typical errors: 400 invalid input, 401 missing/expired session, 403 wrong role/CSRF/origin, 404 unavailable or inaccessible record, 409 state conflict, 413 oversized file, 415 unsupported evidence format, 429 too many login attempts.
+| Method | Path | Who | Notes |
+|---|---|---|---|
+| GET | `/events` | Signed in | `{today, events}`. Each event has `myStatus` for students. |
+| PUT | `/events/:id/mark` | Student | `{status: "interested", "completed", or null}`. Never gives points. |
+| GET | `/events/sample.csv` | Instructor | Example CSV |
+| POST | `/events/import/preview` | Instructor | Form data with `file` → preview |
+| GET | `/events/imports` | Instructor | Your 20 latest uploads |
+| GET | `/events/imports/:id` | Instructor (uploader) | Re-open a preview |
+| POST | `/events/import/confirm` | Instructor (uploader) | `{importId, rowNumbers, reviewConfirmed: true}` → `{published, skipped}` |
