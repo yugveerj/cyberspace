@@ -5,6 +5,8 @@ import { getConfig } from '../server/config.js';
 import { openDb,migrate,transaction } from '../server/db.js';
 import { hashPassword,text,HttpError } from '../server/security.js';
 
+try { process.loadEnvFile(); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+
 const {values}=parseArgs({options:{cohort:{type:'string'},name:{type:'string'},email:{type:'string'},role:{type:'string'},alias:{type:'string'}}});
 const cohort=text(values.cohort,'Cohort',1,120),name=text(values.name,'Name',1,120);
 const email=text(values.email,'Email',3,254).toLowerCase(),alias=text(values.alias,'Alias',1,120);

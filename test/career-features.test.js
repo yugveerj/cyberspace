@@ -3,6 +3,7 @@ import { before, after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 import request from 'supertest';
 import { openDb, migrate } from '../server/db.js';
 import { getConfig } from '../server/config.js';
@@ -25,7 +26,7 @@ const entry = (over = {}) => ({
 });
 
 before(async () => {
-  dir = await mkdtemp('/private/tmp/cyberspace-career-test-');
+  dir = await mkdtemp(path.join(tmpdir(),'cyberspace-career-test-'));
   await mkdir(path.join(dir, 'uploads'), { mode: 0o700 });
   const config = getConfig({ DATA_DIR: dir, NODE_ENV: 'test', DEMO_MODE: 'true' });
   db = openDb(config);

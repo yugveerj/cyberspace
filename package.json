@@ -8,11 +8,11 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "node --watch --env-file-if-exists=.env server/server.js",
-    "start": "node --env-file-if-exists=.env server/server.js",
+    "dev": "node --watch server/start.js",
+    "start": "node server/start.js",
     "test": "node --test --test-concurrency=1 test/*.test.js",
     "check": "node scripts/check.js",
-    "account:create": "node --env-file-if-exists=.env scripts/create-account.js"
+    "account:create": "node scripts/create-account.js"
   },
   "dependencies": {
     "csv-parse": "^7.0.3",

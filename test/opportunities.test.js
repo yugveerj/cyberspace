@@ -2,6 +2,7 @@ import { before,after,test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp,mkdir,rm } from 'node:fs/promises';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 import request from 'supertest';
 import { openDb,migrate } from '../server/db.js';
 import { getConfig } from '../server/config.js';
@@ -22,7 +23,7 @@ async function login(email) {
   return {agent,csrf:result.body.csrfToken};
 }
 before(async()=>{
-  dir=await mkdtemp('/private/tmp/cyberspace-events-test-');await mkdir(path.join(dir,'uploads'),{mode:0o700});
+  dir=await mkdtemp(path.join(tmpdir(),'cyberspace-events-test-'));await mkdir(path.join(dir,'uploads'),{mode:0o700});
   const config=getConfig({DATA_DIR:dir,NODE_ENV:'test',DEMO_MODE:'true'});
   db=openDb(config);await migrate(db);accounts=await seedDemo(db,dir);app=createApp(db,config);
   mentor=await login('casey@example.test');student=await login('maya@example.test');other=await login('other@example.test');

@@ -2,6 +2,7 @@ import { before,after,test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp,mkdir,rm } from 'node:fs/promises';
 import path from 'node:path';
+import { tmpdir } from 'node:os';
 import request from 'supertest';
 import { openDb,migrate } from '../server/db.js';
 import { getConfig } from '../server/config.js';
@@ -18,7 +19,7 @@ const post=(actor,url) => actor.agent.post(`/api${url}`).set('X-CSRF-Token',acto
 const evidence='I analyzed the practice message and documented three warning signs with supporting examples.';
 const create=async (title='Additional practice activity') => (await post(mentor,'/activities').send({title,instructions:'Complete the practice lab and explain the result.',defaultPoints:5}).expect(201)).body.id;
 before(async () => {
-  dir=await mkdtemp('/private/tmp/cyberspace-test-');
+  dir=await mkdtemp(path.join(tmpdir(),'cyberspace-test-'));
   await mkdir(path.join(dir,'uploads'),{mode:0o700});
   const config=getConfig({DATA_DIR:dir,NODE_ENV:'test',DEMO_MODE:'true'});
   db=openDb(config); await migrate(db); accounts=await seedDemo(db,dir); app=createApp(db,config);
