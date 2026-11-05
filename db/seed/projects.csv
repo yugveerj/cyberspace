@@ -1,0 +1,24 @@
+id,role_id,title,description,kind,suggested_evidence,url,source_id,is_example
+1,1,Create a sanitized alert triage write-up,Suggested evidence for SOC Analyst / Incident Response,portfolio_suggestion,Create a sanitized alert triage write-up,,2,1
+2,1,Map one detection to ATT&CK,Suggested evidence for SOC Analyst / Incident Response,portfolio_suggestion,Map one detection to ATT&CK,,2,1
+3,1,Practice explaining an incident in STAR format,Suggested evidence for SOC Analyst / Incident Response,portfolio_suggestion,Practice explaining an incident in STAR format,,2,1
+4,1,Complete Google Cybersecurity certificate modules,Suggested evidence for SOC Analyst / Incident Response,portfolio_suggestion,Complete Google Cybersecurity certificate modules,,2,1
+5,2,Build a sample IAM audit report,Suggested evidence for Cloud Security Analyst,portfolio_suggestion,Build a sample IAM audit report,,2,1
+6,2,Create a secure cloud logging checklist,Suggested evidence for Cloud Security Analyst,portfolio_suggestion,Create a secure cloud logging checklist,,2,1
+7,2,Document a simple cloud threat model,Suggested evidence for Cloud Security Analyst,portfolio_suggestion,Document a simple cloud threat model,,2,1
+8,2,Complete Palo Alto cloud/security fundamentals,Suggested evidence for Cloud Security Analyst,portfolio_suggestion,Complete Palo Alto cloud/security fundamentals,,2,1
+9,3,Create a control mapping artifact,Suggested evidence for GRC / Risk Analyst,portfolio_suggestion,Create a control mapping artifact,,2,1
+10,3,Draft a sample risk register,Suggested evidence for GRC / Risk Analyst,portfolio_suggestion,Draft a sample risk register,,2,1
+11,3,Complete a vendor risk assessment scenario,Suggested evidence for GRC / Risk Analyst,portfolio_suggestion,Complete a vendor risk assessment scenario,,2,1
+12,3,Practice briefing risk to a non-technical audience,Suggested evidence for GRC / Risk Analyst,portfolio_suggestion,Practice briefing risk to a non-technical audience,,2,1
+13,4,Incident response playbook,"Write a triage, escalation, and containment workflow.",portfolio_suggestion,Incident response playbook,,,1
+14,4,Home SOC network lab,Practice network monitoring and segmentation.,portfolio_suggestion,Home SOC network lab,,,1
+15,4,Active Directory home lab,Practice identity-focused incident investigation.,portfolio_suggestion,Active Directory home lab,,,1
+16,5,Linux server hardening lab,"Set firewall rules, SSH keys, and monitoring on a test server.",portfolio_suggestion,Linux server hardening lab,,,1
+17,5,Isolated security lab,Practice authorized scanning in a host-only network.,portfolio_suggestion,Isolated security lab,,,1
+18,5,Security+ study plan,"Work through architecture, operations, and risk topics.",portfolio_suggestion,Security+ study plan,,,1
+19,1,Google Cybersecurity Professional Certificate,"Security operations, Linux, SQL, Python, and incident response.",resource,,https://www.coursera.org/professional-certificates/google-cybersecurity,,1
+20,2,Palo Alto Networks Cybersecurity Training,"Cloud, network, and security operations fundamentals.",resource,,https://learn.paloaltonetworks.com/,,1
+21,3,NIST Cybersecurity Framework,The framework GRC teams map controls to.,resource,,https://www.nist.gov/cyberframework,,1
+22,,Cyber Saguaros,UA student cybersecurity club. Events and competitions.,resource,,https://cybersaguaros.com/,,1
+23,,Women in CyberSecurity (WiCyS) at UA,Campus chapter for community and professional development.,resource,,https://arizona.campusgroups.com/wicys/home/,,1

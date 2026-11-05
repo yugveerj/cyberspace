@@ -30,7 +30,7 @@ after(async () => {if(db) await db.end(); if(dir) await rm(dir,{recursive:true,f
 test('schema migration and demo seed are idempotent',async () => {
   await migrate(db); await seedDemo(db,dir);
   assert.equal((await db.query('SELECT COUNT(*) AS count FROM activities')).rows[0].count,7);
-  assert.equal((await db.query('SELECT COUNT(*) AS count FROM schema_migrations')).rows[0].count,2);
+  assert.equal((await db.query('SELECT COUNT(*) AS count FROM schema_migrations')).rows[0].count,4);
 });
 test('authentication, role, CSRF, and origin checks reject unauthorized changes',async () => {
   await request(app).get('/api/activities').expect(401);

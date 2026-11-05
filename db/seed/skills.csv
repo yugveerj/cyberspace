@@ -1,0 +1,50 @@
+id,name,category,tip
+1,SIEM (Splunk or Elastic),tool_or_framework,Investigate sample alerts and write a short triage summary.
+2,EDR/XDR,tool_or_framework,Read endpoint alerts and note when to escalate.
+3,MITRE ATT&CK,tool_or_framework,Map a sample detection to ATT&CK techniques.
+4,Windows log analysis,competency,Review Windows security events in a practice lab.
+5,Linux log analysis,competency,Read Linux auth and system logs in a home lab.
+6,Network log analysis,competency,Look through firewall or proxy logs for unusual traffic.
+7,Identity log analysis,competency,Trace a login across identity provider logs.
+8,Alert triage,competency,Sort sample alerts by severity and explain why.
+9,Incident escalation,competency,Write when and how you would hand an incident to the next tier.
+10,Incident documentation,competency,Build an incident timeline with evidence and actions taken.
+11,Risk communication,competency,Explain one risk in plain language for a manager.
+12,Phishing investigation,competency,Investigate a simulated phishing email and list the warning signs.
+13,Suspicious login investigation,competency,Investigate a suspicious login and decide if it is real.
+14,Scripting and querying,competency,Automate a small log search with Python or a query language.
+15,Cloud IAM,tool_or_framework,Audit sample IAM permissions in a cloud sandbox.
+16,Least privilege,competency,Find and remove extra permissions from a sample role.
+17,Multi-factor authentication (MFA),competency,Set up MFA on a practice account and document recovery.
+18,Cloud logging and audit trails,competency,List the cloud audit events that matter most and why.
+19,Secure configuration baselines,competency,Write a secure configuration checklist for one service.
+20,Infrastructure as Code,tool_or_framework,Read a sample Terraform or CloudFormation file and spot risks.
+21,Cloud misconfiguration analysis,competency,Find misconfigurations in a sample cloud setup.
+22,Cloud security architecture,competency,Diagram a secure cloud service with its main controls.
+23,Cloud risk remediation,competency,Write a prioritized fix list for cloud findings.
+24,Compliance checks,competency,Run a basic compliance check against a benchmark.
+25,Cloud threat modeling,competency,Document a simple cloud threat model.
+26,NIST CSF,tool_or_framework,Learn the five NIST CSF functions and give an example of each.
+27,NIST 800-series,tool_or_framework,Read one NIST 800-series control family and summarize it.
+28,Risk registers,competency,Create a small sample risk register.
+29,Control matrices,competency,Build a control matrix for a fictional company.
+30,Vendor risk questionnaires,competency,Fill out a mock vendor risk questionnaire.
+31,Professional writing,competency,Write a one-page security update for a non-technical reader.
+32,Risk assessments,competency,Complete a risk assessment for a sample system.
+33,Evidence collection,competency,Collect and label evidence for one control.
+34,Policy and procedure writing,competency,Draft a short policy or procedure update.
+35,Audit documentation,competency,Organize sample audit evidence so someone else can follow it.
+36,Control mapping,competency,Map example controls to a framework.
+37,Stakeholder communication,competency,Present a risk decision to a non-technical audience.
+38,Networking and subnetting,competency,Practice IP addressing and network fundamentals.
+39,Linux and Windows fundamentals,competency,Do basic administration on both systems in a lab.
+40,Digital forensics and evidence handling,competency,Document a controlled evidence review.
+41,Network monitoring (Suricata / Zeek),tool_or_framework,Read IDS alerts in a home SOC lab.
+42,Firewalls and network segmentation,competency,Build an isolated network segment in a lab.
+43,Response playbooks and containment,competency,Write an incident containment checklist.
+44,Team coordination,competency,Practice handing off an incident to a teammate.
+45,System hardening,competency,Harden a test Linux host.
+46,Security automation,competency,Script a simple log or configuration check.
+47,Vulnerability assessment,competency,Scan a practice environment you are allowed to test and document issues.
+48,Secure architecture and design,competency,Diagram a secure network or service.
+49,Security review and remediation,competency,Write a prioritized remediation plan.
