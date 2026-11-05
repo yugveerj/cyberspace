@@ -64,7 +64,7 @@ public/          the website
 db/migrations/   SQL files, run in order on start
 db/seed/         career data CSVs
 test/            tests
-docs/            architecture, API, and CSV import format
+docs/            what we built vs. the proposal, architecture, API, CSV format
 scripts/         syntax check and account creation
 ```
 
