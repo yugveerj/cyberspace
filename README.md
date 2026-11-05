@@ -1,77 +1,35 @@
-# Cybersecurity Career 
+# CyberSpace
 
+CyberSpace is a career-readiness application for University of Arizona cybersecurity
+students. The working local application is in **[feature-one/](feature-one/)**.
 
+Start with the **[teammate handoff README](feature-one/README.md)** for setup,
+current behavior, and the proposed Portfolio Builder and Skills Gap Tracker work.
 
-1. `Cybersecurity_Career_Roadmap_Example.docx`
-2. `Arizona_Cyber_Workforce_Study_Role_Alignment_Student_Example.pptx`
-3. `Arizona_Cyber_Workforce_Study_Phase_1_Student_Checklist.docx`
+Current local code includes activities/evidence/review/points, the cohort leaderboard,
+instructor reporting, and an Opportunities CSV-import draft. Portfolio Builder and
+Skills Gap Tracker are not implemented in this local copy yet.
 
-## Easiest way to use it
+The application uses Node.js 24+, plain JavaScript, Express, and PostgreSQL SQL,
+with a local development database launcher and PGlite fallback.
 
-1. Upload this entire folder (or copy its contents) into your GitHub repository.
-2. Browse **`data/csv/`** in GitHub to preview the information without installing anything.
-3. Open **`database/cybersecurity_hub.sqlite`** in [DB Browser for SQLite](https://sqlitebrowser.org/) if you want to browse related tables and run SQL queries.
-4. `database/schema.sql` provides the starting SQLite table definitions. Your team can later migrate them to PostgreSQL, MySQL, or another database.
+From this repository root:
 
-### What's included
-
-| Table | Records | What it contains |
-|---|---:|---|
-| `career_tracks` | 3 | Three major career tracks |
-| `certifications` | 5 | Certification milestones |
-| `courses` | 8 | Example university courses |
-| `job_examples` | 3 | Three example jobs, posting signals, and evidence suggestions |
-| `opportunities` | 2 | Two organization leads (NOT verified upcoming events) |
-| `portfolio_entries` | 0 | Empty student portfolio entries |
-| `portfolio_entry_skills` | 0 | Empty portfolio-to-skill connections |
-| `projects` | 12 | Suggested projects / portfolio evidence |
-| `role_skills` | 37 | Connections between job roles and skills |
-| `roles` | 6 | Cybersecurity career roles and descriptions |
-| `skills` | 37 | Extracted cybersecurity skills |
-| `sources` | 3 | Original-document labels and example flags |
-| `student_opportunities` | 0 | Empty student event tracking |
-| `student_timeline` | 0 | Empty per-student task progress |
-| `students` | 0 | Empty student profile starter table (username field) |
-| `timeline_items` | 95 | Career roadmap and workforce-study timeline tasks |
-
-## Important notes
-
-- **The source documents are worked examples.** The jobs are not active job postings. Roadmap dates are illustrative; they should be adapted for each student.
-- `opportunities.csv` only contains two linked student organizations. It does **not** contain scheduled webinars, workshops, hackathons, or verified registrations.
-- The student-specific tables are intentionally empty. No real student accounts, personal data, or passwords are included.
-- `students` has a nullable, **unique `username`** column to support a future username-only sign-up flow. This is **not an authentication implementation**. Your backend must securely hash passwords or use another approved authentication method, and enforce access permissions. A username-only public profile does not remove the need for secure login.
-- Do **not** commit real student accounts, credentials, or uploaded evidence to GitHub. In production, use a hosted database plus private upload storage and let professors view only students assigned or explicitly shared with them.
-- Student completion may be immediate without approval; evidence can be optional or attached, and professors can later review records with read-only permissions.
-
-## Sample SQLite queries
-
-```sql
--- Career roles with their tracks
-SELECT roles.name AS role, career_tracks.name AS track, roles.description
-FROM roles JOIN career_tracks ON roles.track_id = career_tracks.id;
-
--- Skills per career role
-SELECT roles.name AS role, skills.name AS skill
-FROM role_skills
-JOIN roles ON role_skills.role_id = roles.id
-JOIN skills ON role_skills.skill_id = skills.id
-ORDER BY roles.name, skills.name;
-
--- Timeline in date order
-SELECT start_date, end_date, title, category, description, source_location
-FROM timeline_items ORDER BY start_date, id;
+```sh
+cd feature-one
+npm ci
+npm run dev
 ```
 
-## File layout
+Open http://127.0.0.1:3000 and use the fictional student/instructor demo buttons.
+Each computer has its own local database; GitHub shares the application source.
 
-```
-cybersecurity-hub-starter/
-  README.md
-  database/
-    cybersecurity_hub.sqlite   # populated SQLite database; blank student tables
-    schema.sql                 # database structure for developers
-  data/
-    csv/                       # one easy-to-preview CSV per table
-```
+The top-level backend, frontend, database, docs, and tests folders are initial
+placeholders. The current application's source, migrations, tests, and docs are
+inside feature-one. Coordinate with the team before moving or merging source.
 
-Use the CSVs for reviewing and editing seed data; use SQLite when you want to query relationships between the tables. 
+**Handoff snapshot, October 29, 2026:** this branch includes the Opportunities draft
+and teammate guide. Other teammates may have work on separate branches that still
+needs integration. Confirm the team's starting branch before adding Features 3 and 4.
+
+Never commit real student data, passwords, local database files, or private .env settings.
