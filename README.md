@@ -12,12 +12,25 @@ No build step and no database server to set up.
 
 ## Run it
 
-You need **Node.js 24 or newer**.
+You need **Node.js 24 or newer** and **Git**. The repo is private, so you also need to be
+added as a collaborator. Git asks you to sign in to GitHub the first time.
+
+**First time.** This downloads the project, installs it, and starts it:
 
 ```sh
-npm install
-npm run dev
+git clone https://github.com/yugveerj/cyberspace.git && cd cyberspace && npm install && npm run dev
 ```
+
+**After that.** From the `cyberspace` folder:
+
+```sh
+npm install && npm run dev
+```
+
+On Windows, use Command Prompt. Older PowerShell (version 5) does not understand `&&`.
+There, replace each `&&` with `;`.
+
+Stop the server with Ctrl+C.
 
 Open http://127.0.0.1:3000 and sign in with a demo account:
 
