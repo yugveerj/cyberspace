@@ -1,3 +1,5 @@
+import { setupCareer } from './career.js';
+
 const root = document.querySelector('#root');
 const modal = document.querySelector('#modal');
 const toastBox = document.querySelector('#toast');
@@ -10,6 +12,7 @@ const badge = status => `<span class="pill ${escape(status)}">${statusLabel(stat
 const button = (label,action,id='',secondary=true) => `<button class="btn ${secondary?'secondary':''} small" data-action="${action}" data-id="${escape(id)}">${label}</button>`;
 const initials = name => name.split(' ').map(p => p[0]).slice(0,2).join('');
 let toastTimer;
+const career = setupCareer({ state,api,escape,button,header,stat,toast,showModal,render,modal });
 function toast(message,error=false) {
   clearTimeout(toastTimer); toastBox.textContent=message; toastBox.className=`visible ${error?'error':''}`;
   toastTimer=setTimeout(() => toastBox.className='',4500);
@@ -32,6 +35,7 @@ async function load() {
   else state.report=await api('/cohort/report');
   const opportunities=await api('/events'); state.events=opportunities.events; state.eventsToday=opportunities.today;
   state.eventImports=state.user.role==='instructor'?await api('/events/imports'):[];
+  await career.load();
   render();
 }
 function renderLogin() {
@@ -39,7 +43,7 @@ function renderLogin() {
 }
 function nav() {
   const instructor=state.user.role==='instructor';
-  return instructor ? [['overview','Review queue','◈'],['activities','Manage activities','▤'],['opportunities','Opportunities','◇'],['report','Cohort progress','◴'],['leaderboard','Leaderboard','↗']] : [['overview','My activities','◈'],['opportunities','Opportunities','◇'],['progress','My progress','◴'],['leaderboard','Leaderboard','↗']];
+  return instructor ? [['overview','Review queue','◈'],['activities','Manage activities','▤'],['opportunities','Opportunities','◇'],['report','Cohort progress','◴'],['readiness','Career readiness','◎'],['portfolios','Portfolios','▣'],['leaderboard','Leaderboard','↗']] : [['overview','My activities','◈'],['opportunities','Opportunities','◇'],['skills','Skills gap','◎'],['portfolio','Portfolio','▣'],['progress','My progress','◴'],['leaderboard','Leaderboard','↗']];
 }
 function stat(label,value,note) { return `<div class="stat"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><small>${note}</small></div>`; }
 function header(title,subtitle,action='') { return `<div class="page-header"><div><div class="eyebrow">${state.user.role==='instructor'?'Instructor workspace':'Your learning journey'}</div><h1>${title}</h1><p>${subtitle}</p></div>${action}</div>`; }
@@ -48,6 +52,10 @@ function render() {
   let body;
   if (state.page==='opportunities') body=renderOpportunities();
   else if (state.page==='leaderboard') body=renderLeaderboard();
+  else if (state.page==='skills') body=career.renderSkillsGap();
+  else if (state.page==='portfolio') body=career.renderPortfolio();
+  else if (state.page==='readiness') body=career.renderCohortGap();
+  else if (state.page==='portfolios') body=career.renderCohortPortfolios();
   else if (state.user.role==='student') body=state.page==='progress'?renderProgress():renderStudent();
   else body=state.page==='activities'?renderManage():state.page==='report'?renderReport():renderQueue();
   root.innerHTML=`<div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-mark">◇</span> CyberSpace</div><div class="eyebrow">Activity hub<br>Learn · Practice · Progress</div><nav aria-label="Main navigation">${links.map(([page,label,symbol]) => `<button class="nav-btn ${state.page===page?'active':''}" data-action="nav" data-id="${page}" ${state.page===page?'aria-current="page"':''}><span class="nav-symbol" aria-hidden="true">${symbol}</span>${label}</button>`).join('')}</nav><div class="sidebar-foot"><p>Small steps build strong skills.<br>Make your next activity count.</p><button class="btn" data-action="logout">Sign out</button></div></aside><div class="workspace"><header class="topbar"><span class="crumb">${escape(state.user.cohort)}</span><div class="identity">${state.accounts.length?'<span class="demo-tag">DEMO</span>':''}<span class="avatar">${escape(initials(state.user.name))}</span><span>${escape(state.user.name)}<small>${state.user.role==='instructor'?'Instructor':'Student'} workspace</small></span><button class="btn quiet small" data-action="logout">Sign out</button></div></header><main class="content">${body}</main></div></div>`;
@@ -112,7 +120,7 @@ function renderOpportunities() {
     <div class="opportunity-tabs" role="group" aria-label="Opportunity dates">${[['upcoming','Upcoming'],['past','Past'],['all','All']].map(([value,label])=>`<button class="btn ${state.eventFilter===value?'':'secondary'}" data-action="event-filter" data-id="${value}" aria-pressed="${state.eventFilter===value}">${label}</button>`).join('')}</div>
     <form id="event-search-form" class="opportunity-search"><label>Search<input name="query" value="${escape(state.eventSearch)}" placeholder="Title, topic, or organizer"></label><label>Type<select name="type">${[['all','All types'],['event','Events'],['deadline','Deadlines'],['reminder','Reminders']].map(([value,label])=>`<option value="${value}" ${state.eventType===value?'selected':''}>${label}</option>`).join('')}</select></label><button class="btn secondary" type="submit">Apply filters</button><p class="form-error" role="alert"></p></form>
     <div class="section-head"><h2>${state.eventFilter==='past'?'Past opportunities':'Opportunities'}</h2><span>${events.length} shown</span></div>
-    <div class="opportunity-list">${events.map(e=>`<article class="card opportunity-card"><div class="card-top"><span class="pill approved">${eventTypeLabel(e.itemType)}</span>${e.isDemo || e.title.startsWith('Demo:')?'<span class="pill demo-opportunity">Fictional demo</span>':''}</div><h3>${escape(e.title)}</h3><p class="opportunity-schedule">${escape(eventSchedule(e))}</p><p class="opportunity-meta">${escape([e.organizer,e.format,e.location].filter(Boolean).join(' · '))}</p><p class="opportunity-cost">${escape(e.cost || 'Cost not specified')}</p><p class="opportunity-benefit"><strong>Why it is useful</strong><br>${escape(e.whyUseful)}</p>${e.tags?`<p class="hint">Topics: ${escape(e.tags)}</p>`:''}<div class="opportunity-actions"><a class="btn secondary" href="${escape(e.sourceUrl)}" target="_blank" rel="noopener noreferrer">View source ↗</a>${e.registrationUrl?`<a class="btn" href="${escape(e.registrationUrl)}" target="_blank" rel="noopener noreferrer">Registration ↗</a>`:''}</div>${e.description?`<details class="opportunity-details"><summary>More details</summary><p>${escape(e.description)}</p></details>`:''}</article>`).join('') || '<div class="panel empty">No opportunities match these filters. Try All, clear your search, or check back after your instructor publishes a new digest.</div>'}</div>
+    <div class="opportunity-list">${events.map(e=>`<article class="card opportunity-card"><div class="card-top"><span class="pill approved">${eventTypeLabel(e.itemType)}</span>${e.isDemo || e.title.startsWith('Demo:')?'<span class="pill demo-opportunity">Fictional demo</span>':''}</div><h3>${escape(e.title)}</h3><p class="opportunity-schedule">${escape(eventSchedule(e))}</p><p class="opportunity-meta">${escape([e.organizer,e.format,e.location].filter(Boolean).join(' · '))}</p><p class="opportunity-cost">${escape(e.cost || 'Cost not specified')}</p><p class="opportunity-benefit"><strong>Why it is useful</strong><br>${escape(e.whyUseful)}</p>${e.tags?`<p class="hint">Topics: ${escape(e.tags)}</p>`:''}<div class="opportunity-actions"><a class="btn secondary" href="${escape(e.sourceUrl)}" target="_blank" rel="noopener noreferrer">View source ↗</a>${e.registrationUrl?`<a class="btn" href="${escape(e.registrationUrl)}" target="_blank" rel="noopener noreferrer">Registration ↗</a>`:''}</div>${e.description?`<details class="opportunity-details"><summary>More details</summary><p>${escape(e.description)}</p></details>`:''}${career.opportunityMarks(e)}</article>`).join('') || '<div class="panel empty">No opportunities match these filters. Try All, clear your search, or check back after your instructor publishes a new digest.</div>'}</div>
     ${instructor?`<details class="opportunity-history"><summary>Recent CSV imports (${state.eventImports.length})</summary>${state.eventImports.length?`<div class="panel table-wrap"><table><thead><tr><th>File</th><th>Uploaded</th><th>Rows</th><th>Action</th></tr></thead><tbody>${state.eventImports.map(i=>`<tr><td>${escape(i.filename)}</td><td>${date(i.createdAt)}</td><td>${i.total}</td><td>${button('Open preview','event-resume',i.id)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">Import a CSV to see its preview here.</p>'}</details>`:''}`;
 }
 function eventImportDialog() {

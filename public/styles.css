@@ -47,3 +47,24 @@
 .opportunity-home-list .btn{font-size:12px;padding:9px 11px}
 @media(max-width:1050px){.opportunity-home-list{grid-template-columns:1fr}.opportunity-preview-table{table-layout:auto}.opportunity-preview-table th:nth-child(n){width:auto}}
 @media(max-width:760px){.opportunity-list{grid-template-columns:1fr}.opportunity-actions{gap:7px}.opportunity-actions .btn{font-size:12px}.opportunity-preview-table{min-width:650px}.opportunity-search label{min-width:120px}}
+
+/* Skills gap and portfolio pages */
+.panel + .panel,.panel + .section-head,.cards + .section-head,.cards + .panel,.tab-row + .panel{margin-top:22px}
+.section-head + .cards,.section-head + .panel{margin-top:0}
+.panel-body{padding:20px 24px}
+.career-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.career-choice{border:1px solid var(--line);border-radius:9px;padding:12px 14px;align-items:flex-start}
+.tab-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.skill-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.skill-row > span:first-of-type{flex:1;display:grid;gap:3px}
+.skill-row small{color:var(--muted)}
+.skill-row input{margin-top:4px}
+progress{width:100%;height:10px;accent-color:var(--green)}
+.plain-list{margin:0;padding-left:18px;display:grid;gap:8px;line-height:1.55}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.roadmap-group{border-top:1px solid var(--line);padding:12px 0}
+.roadmap-group:first-child{border-top:0}
+.roadmap-group summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+details.panel.roadmap-group{padding:16px 24px;margin-bottom:12px}
+.progress-card select{flex:0 0 160px;width:160px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.progress-card .progress-copy{flex:1;min-width:0}

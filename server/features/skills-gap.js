@@ -26,6 +26,11 @@ export async function listCareers(db) {
   }));
 }
 
+// Links and clubs that are not tied to one career.
+export async function listResources(db) {
+  return (await db.query("SELECT id, title, description, url FROM projects WHERE role_id IS NULL ORDER BY id")).rows;
+}
+
 // Skill ids the student has named in a portfolio entry (matched by name).
 async function evidenceSkillIds(db, studentId) {
   const { rows } = await db.query(`SELECT DISTINCT s.id FROM portfolio_entry_skills ps
@@ -103,6 +108,7 @@ export async function cohortSkillsGap(db, user) {
 export function registerSkillsGapRoutes(app, db) {
   const student = (req, _res, next) => { requireRole(req.user, 'student'); next(); };
   app.get('/api/careers', async (_req, res) => res.json(await listCareers(db)));
+  app.get('/api/resources', async (_req, res) => res.json(await listResources(db)));
   app.get('/api/me/skills-gap', student, async (req, res) => res.json(await skillsGap(db, req.user.id)));
   app.put('/api/me/careers', student, async (req, res) => {
     await setCareers(db, req.user.id, req.body?.roleIds);
