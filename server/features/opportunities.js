@@ -12,13 +12,23 @@ function publicEvent(row) {
     registrationUrl:row.registration_url,tags:row.tags,isDemo:Boolean(row.is_demo),publishedAt:row.published_at};
 }
 
-// Cast dates to text so JavaScript/browser time zones cannot shift the day.
 export async function listOpportunities(db,user) {
-  const {rows}=await db.query(`SELECT id,title,item_type,organizer,location,format,cost,description,why_useful,
-    source_url,registration_url,tags,is_demo,published_at,start_date AS start_date,end_date AS end_date,
-    start_time AS start_time,end_time AS end_time FROM opportunities
-    WHERE cohort_id=$1 ORDER BY start_date,start_time NULLS LAST,title`,[user.cohort_id]);
-  return {today:arizonaToday(),events:rows.map(publicEvent)};
+  const {rows}=await db.query(`SELECT o.id,o.title,o.item_type,o.organizer,o.location,o.format,o.cost,o.description,o.why_useful,
+    o.source_url,o.registration_url,o.tags,o.is_demo,o.published_at,o.start_date,o.end_date,o.start_time,o.end_time,so.status AS my_status
+    FROM opportunities o LEFT JOIN student_opportunities so ON so.opportunity_id=o.id AND so.student_id=$2
+    WHERE o.cohort_id=$1 ORDER BY o.start_date,o.start_time NULLS LAST,o.title`,[user.cohort_id,user.id]);
+  return {today:arizonaToday(),events:rows.map(row=>({...publicEvent(row),myStatus:row.my_status ?? null}))};
+}
+
+// Students mark an opportunity as interested or completed. Marks never award points.
+export async function markOpportunity(db,user,id,status) {
+  requireRole(user,'student'); uuid(id);
+  if(status!==null && !['interested','completed'].includes(status)) throw new HttpError(400,'Status must be interested, completed, or null.');
+  const found=await db.query('SELECT 1 FROM opportunities WHERE id=$1 AND cohort_id=$2',[id,user.cohort_id]);
+  if(!found.rowCount) throw new HttpError(404,'Opportunity not found.');
+  if(status===null) await db.query('DELETE FROM student_opportunities WHERE student_id=$1 AND opportunity_id=$2',[user.id,id]);
+  else await db.query(`INSERT INTO student_opportunities (student_id,opportunity_id,status) VALUES ($1,$2,$3)
+    ON CONFLICT (student_id,opportunity_id) DO UPDATE SET status=excluded.status,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')`,[user.id,id,status]);
 }
 
 export async function createOpportunityImport(db,user,file,isDemo=false) {

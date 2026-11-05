@@ -8,7 +8,9 @@ import { PROJECT_ROOT } from './config.js';
 import { hashToken, newToken, verifyPassword, sessionCookie, readSessionCookie, HttpError, requireRole, text } from './security.js';
 import { listActivities, saveActivity, submitEvidence, listSubmissions, serializeSubmission, reviewSubmission, progress, leaderboard, cohortReport } from './features/activities.js';
 import { MAX_EVENT_FILE_BYTES,sampleEventCsv } from './features/event-import.js';
-import { listOpportunities,createOpportunityImport,getOpportunityImport,listOpportunityImports,publishOpportunityImport } from './features/opportunities.js';
+import { listOpportunities,markOpportunity,createOpportunityImport,getOpportunityImport,listOpportunityImports,publishOpportunityImport } from './features/opportunities.js';
+import { registerSkillsGapRoutes } from './features/skills-gap.js';
+import { registerPortfolioRoutes } from './features/portfolio.js';
 
 const publicUser = u => ({ id:u.id, name:u.name, email:u.email, role:u.role, alias:u.leaderboard_alias, cohort:u.cohort_name });
 const csvCell = value => '"' + String(value).replace(/^[=+@\-\t\r]/, "'$&").replaceAll('"', '""') + '"';
@@ -86,6 +88,7 @@ export function createApp(db, config) {
   app.get('/api/progress', async (req,res) => { requireRole(req.user,'student'); res.json(await progress(db,req.user)); });
   app.get('/api/leaderboard', async (req,res) => res.json(await leaderboard(db,req.user)));
   app.get('/api/events', async (req,res) => res.json(await listOpportunities(db,req.user)));
+  app.put('/api/events/:id/mark', async (req,res) => { await markOpportunity(db,req.user,req.params.id,req.body?.status ?? null); res.json({ ok:true }); });
   app.get('/api/events/sample.csv', (req,res) => {
     requireRole(req.user,'instructor');
     // Practice-file records differ from the preloaded cards, so the first upload
@@ -107,6 +110,8 @@ export function createApp(db, config) {
     const rows = report.map(s => [s.name,s.email,s.alias,s.totalPoints,s.approved,s.pending,s.needsRevision,s.activeActivities,s.completionRate]);
     res.attachment('cyberspace-cohort-progress.csv').type('text/csv').send([columns,...rows].map(row => row.map(csvCell).join(',')).join('\r\n'));
   });
+  registerSkillsGapRoutes(app,db);
+  registerPortfolioRoutes(app,db);
   app.use('/api', (_req,_res,next) => next(new HttpError(404,'Endpoint not found.')));
   app.use(express.static(path.join(PROJECT_ROOT,'public'),{ etag:true, maxAge:0 }));
   app.use((_req,_res,next) => next(new HttpError(404,'Page not found.')));
