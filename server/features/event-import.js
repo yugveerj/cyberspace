@@ -98,7 +98,7 @@ export function parseEventCsv(buffer, today = arizonaToday()) {
     const startTime=readTime(get('start_time'),'Start time',errors), endTime=readTime(get('end_time'),'End time',errors);
     if(endTime && !startTime) errors.push('Provide a start time when an end time is supplied.');
     if(startDate===endDate && startTime && endTime && endTime<startTime) errors.push('End time cannot be before the start time on the same date.');
-    if(!startTime) rowWarnings.push('Time is unknown; students will see “Time to be confirmed.”');
+    if(!startTime) rowWarnings.push('Time is unknown; students will see “Time not set yet.”');
     const zone=get('time_zone');
     if(zone && !/^(?:America\/Phoenix|MST|Arizona(?:\/MST)?|UTC[-−]0?7(?::00)?)$/i.test(zone)) errors.push('This draft expects Arizona/MST times. Convert times to America/Phoenix before uploading.');
     if(!zone && startTime) rowWarnings.push('No time zone supplied; this import treats the time as Arizona/MST.');
