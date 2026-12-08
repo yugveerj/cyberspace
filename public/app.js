@@ -59,31 +59,34 @@ async function load() {
 // ---------- Sign in ----------
 
 function renderLogin() {
-  const demo = state.accounts.length ? `<div class="demo">
-      <h3>Try the demo</h3>
+  // With demo accounts, the demo comes first and the real sign-in sits below it.
+  const hasDemo = state.accounts.length > 0;
+  const demo = hasDemo ? `<div class="demo">
+      <h2>Try the demo</h2>
+      <p class="hint">Pick an account. All demo data is made up.</p>
       ${state.accounts.map((a, i) => `<button class="demo-button" data-action="demo-login" data-id="${i}">
-        <span>${escape(a.name)} <small>${a.role === 'instructor' ? 'Instructor' : 'Student'}</small></span><span aria-hidden="true">Sign in</span></button>`).join('')}
-      <p class="hint">Demo accounts use made-up data saved on this computer.</p></div>` : '';
+        <span>${escape(a.name)} <small>${a.role === 'instructor' ? 'Instructor' : 'Student'}</small></span><span aria-hidden="true">Sign in →</span></button>`).join('')}
+    </div>` : '';
   root.innerHTML = `<main class="login">
     <section class="login-intro">
       <a class="brand" href="/">Cyber<span>Space</span></a>
       <div>
         <h1>Track the work that gets you hired.</h1>
-        <p>For University of Arizona cybersecurity students. Log your career activities, close your skill gaps, and build a portfolio employers can read.</p>
-        <ul><li>Earn points for certifications, events, internships, and CTFs</li><li>See which skills your target job needs</li><li>Find workshops, fairs, and deadlines in one place</li></ul>
+        <p>Career prep for UA cybersecurity students, in one place.</p>
       </div>
       <footer>University of Arizona cybersecurity capstone, Fall 2026</footer>
     </section>
     <section class="login-side"><div class="login-box">
-      <h2>Sign in</h2>
-      <p>Use the email your instructor set up for you.</p>
+      ${demo}
+      <div class="account">
+      ${hasDemo ? '<h3>Have an account? Sign in</h3>' : '<h2>Sign in</h2>'}
       <form id="login-form" class="form">
         <label>Email<input name="email" type="email" autocomplete="username" required placeholder="netid@arizona.edu"></label>
         <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
         <p class="form-error" role="alert"></p>
-        <button class="btn" type="submit">Sign in</button>
+        <button class="btn ${hasDemo ? 'secondary' : ''}" type="submit">Sign in</button>
       </form>
-      ${demo}
+      </div>
     </div></section></main>`;
 }
 

@@ -232,17 +232,19 @@ details summary { cursor: pointer; }
 /* Login */
 .login { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
 .login-intro { background: var(--blue); color: #fff; padding: 48px 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
-.login-intro h1 { font-size: clamp(2.75rem, 5vw, 4.25rem); margin-top: 18vh; max-width: 11ch; }
-.login-intro p { color: #c9d3e6; max-width: 44ch; margin-top: 18px; font-size: 1.0625rem; }
-.login-intro ul { display: grid; gap: 10px; margin-top: 28px; color: #e7ecf5; }
-.login-intro li { padding-left: 16px; border-left: 3px solid var(--red); }
+.login-intro h1 { font-size: clamp(3rem, 6.5vw, 6.5rem); max-width: 10ch; line-height: 1; }
+.login-intro p { color: #c9d3e6; max-width: 36ch; margin-top: 24px; font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
 .login-intro footer { color: #8fa0bf; font-size: .875rem; }
 .login-side { display: grid; place-items: center; padding: 40px 24px; background: var(--paper); }
-.login-box { width: min(400px, 100%); display: grid; gap: 22px; }
-.login-box > p { color: var(--muted); margin-top: -12px; }
-.demo { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 10px; }
-.demo-button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); text-align: left; font-weight: 600; }
-.demo-button:hover { border-color: var(--blue); }
+.login-box { width: min(420px, 100%); display: grid; gap: 32px; }
+.demo { display: grid; gap: 12px; }
+.demo .hint { margin: -4px 0 4px; }
+.account { border-top: 1px solid var(--line); padding-top: 24px; display: grid; gap: 14px; }
+.account h3 { font-size: 1rem; }
+.account:first-child { border-top: 0; padding-top: 0; }
+.demo-button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 16px 18px; font-size: 1.0625rem; border: 1.5px solid var(--line); border-radius: 6px; background: var(--paper); text-align: left; font-weight: 600; }
+.demo-button:hover { border-color: var(--blue); background: var(--surface); }
+.demo-button > span:last-child { color: var(--red); }
 .demo-button small { font-weight: 400; }
 
 /* Dialog and toast */
