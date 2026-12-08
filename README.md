@@ -11,25 +11,52 @@ Built with Node.js, Express, SQLite (built into Node) and plain HTML, CSS and Ja
 
 ## Run it
 
-You need [Node.js 24 or newer](https://nodejs.org) and Git.
+### 1. Install two free programs (one time only)
 
-Mac, Linux or Windows Command Prompt:
+- **Node.js:** go to https://nodejs.org, download the **LTS** version and install it.
+- **Git:**
+  - **Windows:** download it from https://git-scm.com and install it with the default options.
+  - **Mac:** you can skip this. Your Mac will offer to install Git the first time it's needed.
+
+### 2. Open a terminal
+
+- **Mac:** press Cmd+Space, type **Terminal** and press Enter.
+- **Windows:** click Start, type **PowerShell** and press Enter.
+
+### 3. Copy and paste one line, then press Enter
+
+**Mac:**
 
 ```sh
 git clone https://github.com/yugveerj/cyberspace.git && cd cyberspace && npm install && npm run dev
 ```
 
-Windows PowerShell or the VS Code terminal on Windows:
+**Windows:**
 
 ```powershell
 git clone https://github.com/yugveerj/cyberspace.git; cd cyberspace; npm.cmd install; npm.cmd run dev
 ```
 
-Open http://127.0.0.1:3000 and pick a demo account: Maya Chen or Eli Brooks (students) or
-Casey Morgan (instructor). Press Ctrl+C to stop.
+This downloads the project and starts it. It takes a minute the first time.
 
-Next time, run `npm run dev` from the `cyberspace` folder. Demo data is fake and saved in
-`data/`. Delete that folder to start over.
+### 4. Open it in your browser
+
+Go to http://127.0.0.1:3000 and click a demo account:
+
+- **Maya Chen** or **Eli Brooks** to see the student side
+- **Casey Morgan** to see the instructor side
+
+All the data is made up, so feel free to click around.
+
+### Stopping and starting again
+
+- **To stop:** click the terminal window and press Ctrl+C.
+- **To start again later:** open a terminal and paste this line:
+  - **Mac:** `cd cyberspace && npm run dev`
+  - **Windows:** `cd cyberspace; npm.cmd run dev`
+
+If you see "CyberSpace needs Node.js 24 or newer," install the LTS version from
+https://nodejs.org, close the terminal and open a new one.
 
 ## Features
 
