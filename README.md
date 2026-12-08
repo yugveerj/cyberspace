@@ -1,118 +1,62 @@
 # CyberSpace
 
-A career readiness site for University of Arizona cybersecurity students. Students earn
-points for career activities, track the skills they need for a job, build a portfolio, and
-find events. Instructors review evidence and see how their cohort is doing.
+A career readiness website for University of Arizona cybersecurity students. Students earn
+points for career activities, track job skills, build a portfolio and find events.
+Instructors review the work and follow their cohort.
 
 Capstone project, Fall 2026. Team: Shannon Stoller (PM), Yugveer Jain, Bekha Jamolov,
 Ryan Ruiz, Joeli Vakatawa. Advisor: Jordan VanHoy.
 
-**Stack:** Node.js, Express, SQLite (built into Node), and plain HTML, CSS, and JavaScript.
-No build step and no database server to set up.
+Built with Node.js, Express, SQLite (built into Node) and plain HTML, CSS and JavaScript.
 
 ## Run it
 
-You need **Node.js 24 or newer** and **Git**. The repo is private, so you also need to be
-added as a collaborator. Git asks you to sign in to GitHub the first time.
+You need [Node.js 24 or newer](https://nodejs.org) and Git.
 
-### Mac, Linux, or Windows Command Prompt
-
-First time. This downloads the project, installs it, and starts it:
+Mac, Linux or Windows Command Prompt:
 
 ```sh
 git clone https://github.com/yugveerj/cyberspace.git && cd cyberspace && npm install && npm run dev
 ```
 
-After that, from the `cyberspace` folder:
-
-```sh
-npm install && npm run dev
-```
-
-### Windows PowerShell (also the VS Code terminal on Windows)
-
-First time:
+Windows PowerShell or the VS Code terminal on Windows:
 
 ```powershell
 git clone https://github.com/yugveerj/cyberspace.git; cd cyberspace; npm.cmd install; npm.cmd run dev
 ```
 
-After that, from the `cyberspace` folder:
+Open http://127.0.0.1:3000 and pick a demo account: Maya Chen or Eli Brooks (students) or
+Casey Morgan (instructor). Press Ctrl+C to stop.
 
-```powershell
-npm.cmd install; npm.cmd run dev
-```
-
-PowerShell uses `;` instead of `&&`, and `npm.cmd` instead of `npm` avoids the
-"running scripts is disabled on this system" error.
-
-Stop the server with Ctrl+C. If you see "CyberSpace needs Node.js 24 or newer," install the
-LTS version from https://nodejs.org and open a new terminal.
-
-Open http://127.0.0.1:3000 and sign in with a demo account:
-
-- **Maya Chen**: student
-- **Eli Brooks**: student with one approved activity
-- **Casey Morgan**: instructor
-
-All demo data is fake. It is saved in `data/` on your computer and is not committed.
-To start over, stop the server and delete `data/`.
-
-The server restarts when you save a file. Refresh the browser to see changes.
+Next time, run `npm run dev` from the `cyberspace` folder. Demo data is fake and saved in
+`data/`. Delete that folder to start over.
 
 ## Features
 
-| Feature | What it does | Code |
-|---|---|---|
-| 1. Point System Tracker | Students submit evidence for activities. Instructors approve it and award 2–10 points. | `server/features/activities.js` |
-| 2. Leaderboard | Ranks a cohort by points using aliases. Ties share a rank. | `server/features/activities.js` |
-| 3. Portfolio Builder | Entries, a roadmap checklist, certifications, a timeline, and a downloadable portfolio page. | `server/features/portfolio.js`, `public/career.js` |
-| 4. Skills Gap Tracker | Pick up to 3 of 5 careers, check off skills, and see what is left. | `server/features/skills-gap.js`, `public/career.js` |
-| 5. Opportunity Hub | Instructors upload events from a CSV. Students browse and mark them. | `server/features/opportunities.js`, `server/features/event-import.js` |
-
-Career data (careers, skills, projects, certifications, roadmap) lives in the CSV files in
-`db/seed/`. Edit those to change it. They are reloaded every time the server starts.
+1. **Point System Tracker:** students submit evidence and instructors award 2–10 points.
+2. **Leaderboard:** ranks the cohort by points, using aliases.
+3. **Portfolio Builder:** entries, certifications, a roadmap and a downloadable portfolio page.
+4. **Skills Gap Tracker:** pick up to 3 of 5 careers and check off the skills you have.
+5. **Opportunity Hub:** instructors upload events from a CSV and students mark them.
 
 ## Project layout
 
 ```
-server/          Express server: routes, database, sign-in, and one file per feature
+server/          Express server, one file per feature in server/features/
 public/          the website
 db/migrations/   SQL files, run in order on start
-db/seed/         career data CSVs
+db/seed/         career data CSVs, reloaded on start
 test/            tests
-docs/            what we built vs. the proposal, architecture, API, CSV format
-scripts/         syntax check and account creation
-```
-
-## Before you push
-
-```sh
-npm run check
-npm test
+docs/            project notes, architecture, API
 ```
 
 ## Working together
 
-1. `git pull` on `main`.
-2. Make a branch: `git checkout -b yourname/short-description`.
-3. Push it and open a pull request into `main`.
-4. Have a teammate review it before merging.
+1. Pull the latest `main`, then make a branch: `git checkout -b yourname/short-description`.
+2. Run `npm run check` and `npm test` before you push.
+3. Open a pull request and have a teammate review it.
 
-Keep pull requests small. For new tables, add a new file in `db/migrations/`
-(for example `005_something.sql`). Never edit a migration that is already on `main`.
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how to add a feature.
+For database changes, add a new file in `db/migrations/`. Never edit one that is already on
+`main`.
 
-## Privacy
-
-Never commit real student data, passwords, or `.env` files. Students only see their own
-work, and instructors only see their own cohort. Skills in the Skills Gap Tracker are
-self-reported.
-
-To create a real account (you will be asked for a password):
-
-```sh
-npm run account:create -- --cohort "Fall 2026" --name "Name" --email you@arizona.edu --role student --alias "Alias"
-```
-
-Set `DEMO_MODE=false` in `.env` to turn off the demo accounts.
+Never commit real student data, passwords or `.env` files.
