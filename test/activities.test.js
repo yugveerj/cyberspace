@@ -127,6 +127,13 @@ test('session logout invalidates access and production rejects demo accounts',as
   const config=getConfig({DATA_DIR:dir,NODE_ENV:'production'});
   await request(createApp(db,config)).get('/api/demo/accounts').expect(404);
 });
+test('proxy trust is off by default and set only from TRUST_PROXY',() => {
+  assert.equal(getConfig({DATA_DIR:dir,NODE_ENV:'test'}).trustProxy,0);
+  assert.equal(createApp(db,getConfig({DATA_DIR:dir,NODE_ENV:'test'})).get('trust proxy'),false);
+  assert.equal(createApp(db,getConfig({DATA_DIR:dir,NODE_ENV:'test',TRUST_PROXY:'1'})).get('trust proxy'),1);
+  assert.throws(() => getConfig({TRUST_PROXY:'true'}),/TRUST_PROXY/);
+  assert.throws(() => getConfig({TRUST_PROXY:'9'}),/TRUST_PROXY/);
+});
 test('database restart preserves awarded points and revision history',async () => {
   await db.end();
   db=openDb(getConfig({DATA_DIR:dir,NODE_ENV:'test'}));

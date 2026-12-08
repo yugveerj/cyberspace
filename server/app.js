@@ -18,6 +18,8 @@ const csvCell = value => '"' + String(value).replace(/^[=+@\-\t\r]/, "'$&").repl
 export function createApp(db, config) {
   const app = express();
   app.disable('x-powered-by');
+  // Behind a host like Render, read the visitor's IP from the proxy so login limits are per visitor.
+  if (config.trustProxy) app.set('trust proxy', config.trustProxy);
   app.use(helmet({ contentSecurityPolicy: { directives: { 'upgrade-insecure-requests': config.production ? [] : null } }, strictTransportSecurity: config.production ? undefined : false }));
   app.use(express.json({ limit:'32kb' }));
   app.use('/api', (_req,res,next) => { res.set('Cache-Control','no-store'); next(); });
