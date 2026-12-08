@@ -78,7 +78,7 @@ progress { width: 100%; height: 8px; accent-color: var(--red); }
 .topbar { background: var(--blue); color: #fff; }
 .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; min-height: 64px; }
 .brand { font-stretch: 75%; font-weight: 800; font-size: 1.5rem; letter-spacing: -.01em; color: #fff; text-decoration: none; }
-.brand span { color: #ff8a96; }
+.brand span { color: #ef4056; } /* UA Bloom red, readable on navy */
 .nav { display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; }
 .nav-btn { border: 0; background: transparent; color: #c9d3e6; padding: 21px 12px 19px; font-weight: 550; white-space: nowrap; border-bottom: 3px solid transparent; }
 .nav-btn:hover { color: #fff; }
