@@ -1,7 +1,9 @@
 import path from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { PROJECT_ROOT } from '../config.js';
 import { transaction } from '../db.js';
 import { HttpError,requireRole,uuid } from '../security.js';
-import { parseEventCsv,arizonaToday,sampleEventCsv } from './event-import.js';
+import { parseEventCsv,arizonaToday } from './event-import.js';
 import { DEMO_COHORT } from '../seed.js';
 
 function publicEvent(row) {
@@ -97,11 +99,14 @@ export async function publishOpportunityImport(db,user,body) {
   });
 }
 
+// The demo cohort gets real upcoming events from db/seed/upcoming-events.csv, published by Casey.
+export const UPCOMING_EVENTS_FILE='Upcoming events.csv';
 export async function seedDemoOpportunities(db) {
   const user=(await db.query("SELECT * FROM users WHERE cohort_id=$1 AND email='casey@example.test'",[DEMO_COHORT])).rows[0];
   if(!user) return;
-  const exists=await db.query("SELECT id FROM opportunity_imports WHERE cohort_id=$1 AND filename='Fictional demo opportunities.csv'",[DEMO_COHORT]);
+  const exists=await db.query('SELECT id FROM opportunity_imports WHERE cohort_id=$1 AND filename=$2',[DEMO_COHORT,UPCOMING_EVENTS_FILE]);
   if(exists.rowCount) return;
-  const preview=await createOpportunityImport(db,user,{originalname:'Fictional demo opportunities.csv',buffer:Buffer.from(sampleEventCsv())},true);
+  const buffer=await readFile(path.join(PROJECT_ROOT,'db','seed','upcoming-events.csv'));
+  const preview=await createOpportunityImport(db,user,{originalname:UPCOMING_EVENTS_FILE,buffer});
   await publishOpportunityImport(db,user,{importId:preview.id,rowNumbers:preview.rows.map(r=>r.rowNumber),reviewConfirmed:true});
 }

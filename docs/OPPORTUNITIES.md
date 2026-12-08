@@ -13,7 +13,7 @@ published events, can search and filter them, and can mark each one **Interested
 4. Sign in as Maya. The new events are on the **Opportunities** page.
 5. Upload the same file again as Casey. The rows show as duplicates and are skipped.
 
-The demo also loads three fake events marked **Fictional demo**.
+The demo also loads real upcoming events from `db/seed/upcoming-events.csv`. Update that file to change them.
 
 ## CSV format
 

@@ -99,8 +99,8 @@ test('database restart retains previews and published events',async()=>{
   assert.equal((await db.query('SELECT COUNT(*) AS count FROM opportunities')).rows[0].count,3);
   assert.equal((await db.query('SELECT json_array_length(rows) AS count FROM opportunity_imports WHERE id=$1',[preview.id])).rows[0].count,3);
 });
-test('fictional event seeding is repeatable and does not recreate the examples',async()=>{
+test('upcoming event seeding loads every row once and is not marked as fake',async()=>{
   await seedDemoOpportunities(db);await seedDemoOpportunities(db);
-  const demos=(await db.query('SELECT COUNT(*) AS count FROM opportunities WHERE is_demo')).rows[0].count;
-  assert.equal(demos,3);
+  const seeded=(await db.query("SELECT COUNT(*) AS count, SUM(o.is_demo) AS fake FROM opportunities o JOIN opportunity_imports i ON i.id=o.import_id WHERE i.filename='Upcoming events.csv'")).rows[0];
+  assert.equal(seeded.count,11); assert.equal(seeded.fake,0);
 });
