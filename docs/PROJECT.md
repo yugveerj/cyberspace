@@ -111,7 +111,7 @@ event page or registration link, and mark each event Interested or Done.
 
 ## Testing
 
-33 automated tests run against a temporary database with `npm test`. They cover:
+34 automated tests run against a temporary database with `npm test`. They cover:
 
 - Sign-in, sessions, and blocking actions from the wrong role or cohort
 - Evidence submission, review, and points given exactly once, even with two clicks at once
